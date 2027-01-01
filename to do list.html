@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modern To-Do App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        select {
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f7f7f7;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .task-text {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .done {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: white;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .high { background: red; }
+        .medium { background: orange; }
+        .low { background: green; }
+
+        .delete {
+            background: crimson;
+            border: none;
+            padding: 5px 8px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>To-Do List</h1>
+
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+        const taskInput = document.getElementById("taskInput");
+        const priority = document.getElementById("priority").value;
+
+        if (taskInput.value === "") {
+            alert("Enter a task");
+            return;
+        }
+
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.innerText = taskInput.value;
+        span.classList.add("task-text");
+
+        span.onclick = function() {
+            span.classList.toggle("done");
+        };
+
+        const badge = document.createElement("span");
+        badge.innerText = priority;
+        badge.classList.add("badge", priority);
+
+        const delBtn = document.createElement("button");
+        delBtn.innerText = "X";
+        delBtn.classList.add("delete");
+
+        delBtn.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(badge);
+        li.appendChild(span);
+        li.appendChild(delBtn);
+
+        document.getElementById("taskList").appendChild(li);
+
+        taskInput.value = "";
+    }
+</script>
+
+</body>
+</html>

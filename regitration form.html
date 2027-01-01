@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .container {
+            width: 380px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        table {
+            margin: auto;
+            margin-top: 40px;
+            border: 2px solid black;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        input, select {
+            padding: 6px;
+            width: 200px;
+            border: 1px solid gray;
+            border-radius: 4px;
+              color: #555;
+        }
+
+        input:focus, select:focus {
+            border-color: blue;
+            outline: none;
+        }
+
+        button {
+            padding: 8px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .msg {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>User Registration Form</h2>
+
+    <form onsubmit="return showMessage()">
+
+        <table>
+            <tr>
+                <td>Name:</td>
+                <td><input type="text" required></td>
+            </tr>
+
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" required></td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" required></td>
+            </tr>
+
+            <tr>
+                <td>Confirm Password:</td>
+                <td><input type="password" required></td>
+            </tr>
+
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <select required>
+                        <option value="">Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Register</button>
+                </td>
+            </tr>
+        </table>
+
+    </form>
+
+    <p id="msg" class="msg"></p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("msg").innerText = "Registration Successful!";
+            return false;
+        }
+    </script>
+
+</body>
+</html>

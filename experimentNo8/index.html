@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CRUD App</title>
+</head>
+
+<body>
+
+    <h1>Simple CRUD App</h1>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <br><br>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <br><br>
+
+    <input type="number" id="age" placeholder="Enter Age">
+    <br><br>
+
+    <button onclick="addUser()">
+        Add User
+    </button>
+
+    <hr>
+
+    <h2>All Users</h2>
+
+    <div id="users"></div>
+
+
+    <script>
+
+        // Fetch All Users
+        async function getUsers() {
+
+            const res = await fetch("http://localhost:5000/users");
+
+            const data = await res.json();
+
+            let output = "";
+
+            data.forEach((user) => {
+
+                output += `
+                    <div>
+                        <h3>${user.name}</h3>
+                        <p>${user.email}</p>
+                        <p>${user.age}</p>
+
+                        <button onclick="deleteUser('${user._id}')">
+                            Delete
+                        </button>
+
+                        <hr>
+                    </div>
+                `;
+            });
+
+            document.getElementById("users").innerHTML = output;
+        }
+
+
+
+        // Add User
+        async function addUser() {
+
+            const name = document.getElementById("name").value;
+
+            const email = document.getElementById("email").value;
+
+            const age = document.getElementById("age").value;
+
+
+            await fetch("http://localhost:5000/users", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    name,
+                    email,
+                    age
+                })
+
+            });
+
+            getUsers();
+        }
+
+
+
+        // Delete User
+        async function deleteUser(id) {
+
+            await fetch(`http://localhost:5000/users/${id}`, {
+
+                method: "DELETE"
+
+            });
+
+            getUsers();
+        }
+
+
+
+        // Load Users Initially
+        getUsers();
+
+    </script>
+
+</body>
+
+</html>
